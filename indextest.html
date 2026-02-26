@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>John Carter · mobile profile</title>
+  <!-- Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS (Animate on Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 16px;
+      transition: background 0.3s ease;
+    }
+    
+    /* dark mode */
+    body.dark {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    
+    body.dark .glass-card {
+      background: rgba(20, 20, 35, 0.9);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    
+    body.dark .text-gray-600,
+    body.dark .text-gray-700,
+    body.dark .text-gray-800 {
+      color: #e2e8f0 !important;
+    }
+    
+    body.dark .bg-white {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    
+    body.dark .bg-gray-50 {
+      background: #0f172a !important;
+    }
+    
+    body.dark .border-gray-200 {
+      border-color: #334155 !important;
+    }
+    
+    /* glass card effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 32px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    /* avatar styles */
+    .avatar-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: -48px auto 16px auto;
+    }
+    
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+      object-fit: cover;
+    }
+    
+    .online-dot {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 16px;
+      height: 16px;
+      background: #10b981;
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+    
+    /* skill bars */
+    .skill-item {
+      margin-bottom: 20px;
+    }
+    
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .skill-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transition: width 1s ease;
+      width: 0;
+    }
+    
+    body.dark .skill-bar-bg {
+      background: #334155;
+    }
+    
+    /* client cards */
+    .client-card {
+      background: white;
+      padding: 16px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+    
+    body.dark .client-card {
+      background: #1e293b;
+    }
+    
+    .client-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* contact buttons */
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: white;
+      padding: 16px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    body.dark .contact-btn {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    
+    .contact-btn:hover {
+      border-color: #3b82f6;
+      transform: scale(1.02);
+    }
+    
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      background: #dbeafe;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3b82f6;
+      font-size: 20px;
+    }
+    
+    body.dark .icon-circle {
+      background: #2d3748;
+      color: #60a5fa;
+    }
+    
+    /* dark mode toggle */
+    #darkToggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    body.dark #darkToggle {
+      background: #1e293b;
+      color: white;
+    }
+    
+    /* badges */
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    body.dark .badge {
+      background: #2d3748;
+      color: #90cdf4;
+    }
+    
+    /* responsive */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 0 32px 0;
+    }
+    
+    /* animations */
+    [data-aos] {
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    [data-aos].aos-animate {
+      opacity: 1;
+    }
+    
+    /* counter style */
+    .counter-box {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    
+    body.dark .counter-box {
+      background: #1e293b;
+    }
+    
+    .counter-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #3b82f6;
+      line-height: 1.2;
+    }
+    
+    body.dark .counter-number {
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+  <!-- dark mode toggle -->
+  <button id="darkToggle" onclick="toggleDarkMode()">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <div class="container">
+    <!-- ===== HOME SECTION ===== -->
+    <div class="glass-card" data-aos="fade-up">
+      <div class="avatar-container">
+        <img src="https://ui-avatars.com/api/?name=John+Carter&background=3b82f6&color=fff&size=120&bold=true" alt="John Carter" class="avatar">
+        <span class="online-dot"></span>
+      </div>
+      
+      <h1 class="text-3xl font-bold text-center mb-2">AmirRezaBU</h1>
+      <p class="text-center text-gray-600 mb-4">
+        <i class="fas fa-map-marker-alt text-blue-500 mr-1"></i> Iran, West Azerbaijan Province, Urmia
+      </p>
+      
+      <div class="flex justify-center gap-2 mb-6 flex-wrap">
+        <span class="badge"><i class="fas fa-pencil-alt mr-1"></i>graphic designer</span>
+        <span class="badge"><i class="fas fa-mobile-alt mr-1"></i>Prototype</span>
+        <span class="badge"><i class="fas fa-paint-brush mr-1"></i>Branding</span>
+        <span class="badge"><i class="fas fa-code mr-1"></i>Frontend</span>
+      </div>
+      
+      <div class="grid grid-cols-3 gap-3">
+        <div class="counter-box">
+          <div class="counter-number" id="projectsCount">0</div>
+          <div class="text-sm text-gray-500">projects</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-number" id="clientsCount">0</div>
+          <div class="text-sm text-gray-500">clients</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-number" id="yearsCount">0</div>
+          <div class="text-sm text-gray-500">years</div>
+        </div>
+      </div>
+      
+      <div class="flex gap-3 mt-6">
+        <a href="#contact" class="flex-1 bg-blue-600 text-white text-center py-4 rounded-2xl font-semibold hover:bg-blue-700 transition">
+          <i class="fas fa-paper-plane mr-2"></i>Hire Me
+        </a>
+        <a href="#about" class="flex-1 bg-gray-100 text-gray-800 text-center py-4 rounded-2xl font-semibold hover:bg-gray-200 transition">
+          <i class="fas fa-user mr-2"></i>About
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <div id="about" class="glass-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="icon-circle">
+          <i class="fas fa-user"></i>
+        </div>
+        <h2 class="text-2xl font-bold">About Me</h2>
+      </div>
+      
+      <p class="text-gray-700 mb-4 leading-relaxed">
+        Hello! I am Amirreza, a graphic designer with over 4 years of experience in creating beautiful and functional digital graphics. I specialize in Software design and web design and design systems, and I am studying computer networking. .
+      </p>
+      
+      <div id="moreAbout" style="display: none;">
+        <p class="text-gray-700 mb-4 leading-relaxed">
+          I've worked with startups and companies to deliver pixel-perfect designs that users love. My approach combines user research with creative problem solving.
+        </p>
+      </div>
+      
+      <button onclick="toggleAbout()" class="text-blue-600 font-semibold flex items-center gap-2">
+        <span id="aboutBtnText">Read More</span>
+        <i class="fas fa-chevron-down" id="aboutIcon"></i>
+      </button>
+    </div>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <div class="glass-card" data-aos="fade-up" data-aos-delay="150">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="icon-circle">
+          <i class="fas fa-code"></i>
+        </div>
+        <h2 class="text-2xl font-bold">Skills</h2>
+      </div>
+      
+      <div class="skill-item">
+        <div class="skill-header">
+          <span>graphic Design</span>
+          <span class="text-blue-600 font-bold">95%</span>
+        </div>
+        <div class="skill-bar-bg">
+          <div class="skill-bar-fill" id="skill1" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item">
+        <div class="skill-header">
+          <span>Frontend</span>
+          <span class="text-purple-600 font-bold">80%</span>
+        </div>
+        <div class="skill-bar-bg">
+          <div class="skill-bar-fill" id="skill2" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item">
+        <div class="skill-header">
+          <span>Branding</span>
+          <span class="text-pink-600 font-bold">75%</span>
+        </div>
+        <div class="skill-bar-bg">
+          <div class="skill-bar-fill" id="skill3" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <div class="skill-item">
+        <div class="skill-header">
+          <span>Design Systems</span>
+          <span class="text-indigo-600 font-bold">95%</span>
+        </div>
+        <div class="skill-bar-bg">
+          <div class="skill-bar-fill" id="skill4" style="width: 0%"></div>
+        </div>
+      </div>
+       <div class="skill-item">
+        <div class="skill-header">
+          <span>Software design</span>
+          <span class="text-indigo-600 font-bold">75%</span>
+        </div>
+        <div class="skill-bar-bg">
+          <div class="skill-bar-fill" id="skill5" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <div class="flex gap-2 mt-4 flex-wrap">
+        <span class="badge"><i class="fas fa-pencil-alt mr-1"></i>photoshop</span>
+        <span class="badge"><i class="fas fa-code mr-1"></i>react</span>
+        <span class="badge"><i class="fas fa-paint-brush mr-1"></i> Illustrator</span>
+      </div>
+    </div>
+
+    <!-- ===== CLIENTS SECTION ===== -->
+    <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="icon-circle">
+          <i class="fas fa-handshake"></i>
+        </div>
+        <h2 class="text-2xl font-bold">Clients</h2>
+      </div>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <div id="contact" class="glass-card" data-aos="fade-up" data-aos-delay="250">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="icon-circle">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <h2 class="text-2xl font-bold">Contact</h2>
+      </div>
+      
+      <a href="#" class="contact-btn">
+        <div class="icon-circle">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Email</div>
+          <div class="font-semibold">amirrezabu.arbu@gmail.com</div>
+        </div>
+      </a>
+      
+      <a href="tel:09917310462" class="contact-btn">
+        <div class="icon-circle">
+          <i class="fas fa-phone-alt"></i>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Phone</div>
+          <div class="font-semibold">09917310462</div>
+        </div>
+      </a>
+      
+      <a href="#" class="contact-btn">
+        <div class="icon-circle">
+          <i class="fab fa-linkedin-in"></i>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">LinkedIn</div>
+          <div class="font-semibold">/in/AmirRezaBU</div>
+        </div>
+      </a>
+      
+      <div class="flex justify-center gap-4 mt-4">
+        <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-blue-100 hover:text-blue-600 transition"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-purple-100 hover:text-purple-600 transition"><i class="fab fa-dribbble"></i></a>
+        <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-gray-200 transition"><i class="fab fa-github"></i></a>
+        <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-pink-100 hover:text-pink-600 transition"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    
+    <p class="text-center text-grey text-sm mt-6 opacity-80">© 2025 AmirReza Babalu · All rights reserved</p>
+  </div>
+
+  <!-- scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // init AOS
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 50
+    });
+    
+    // dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const icon = document.querySelector('#darkToggle i');
+      if (document.body.classList.contains('dark')) {
+        icon.className = 'fas fa-sun';
+      } else {
+        icon.className = 'fas fa-moon';
+      }
+    }
+    
+    // toggle about section
+    window.toggleAbout = function() {
+      const moreAbout = document.getElementById('moreAbout');
+      const btnText = document.getElementById('aboutBtnText');
+      const icon = document.getElementById('aboutIcon');
+      
+      if (moreAbout.style.display === 'none') {
+        moreAbout.style.display = 'block';
+        btnText.textContent = 'Read Less';
+        icon.className = 'fas fa-chevron-up';
+      } else {
+        moreAbout.style.display = 'none';
+        btnText.textContent = 'Read More';
+        icon.className = 'fas fa-chevron-down';
+      }
+    }
+    
+    // animate counters and skills when visible
+    function animateNumbers() {
+      // projects counter
+      let projects = 0;
+      const projectsTarget = 58;
+      const projectsInterval = setInterval(() => {
+        projects += 3;
+        if (projects >= projectsTarget) {
+          document.getElementById('projectsCount').textContent = projectsTarget;
+          clearInterval(projectsInterval);
+        } else {
+          document.getElementById('projectsCount').textContent = projects;
+        }
+      }, 20);
+      
+      // clients counter
+      let clients = 0;
+      const clientsTarget = 43;
+      const clientsInterval = setInterval(() => {
+        clients += 1;
+        if (clients >= clientsTarget) {
+          document.getElementById('clientsCount').textContent = clientsTarget;
+          clearInterval(clientsInterval);
+        } else {
+          document.getElementById('clientsCount').textContent = clients;
+        }
+      }, 50);
+      
+      // years counter
+      let years = 0;
+      const yearsTarget = 3;
+      const yearsInterval = setInterval(() => {
+        years += 1;
+        if (years >= yearsTarget) {
+          document.getElementById('yearsCount').textContent = yearsTarget + '+';
+          clearInterval(yearsInterval);
+        } else {
+          document.getElementById('yearsCount').textContent = years;
+        }
+      }, 100);
+    }
+    
+    // animate skill bars
+    function animateSkills() {
+      document.getElementById('skill1').style.width = '95%';
+      document.getElementById('skill2').style.width = '80%';
+      document.getElementById('skill3').style.width = '75%';
+      document.getElementById('skill4').style.width = '95%';
+      document.getElementById('skill5').style.width = '75%';
+    }
+    
+    // trigger animations when page loads
+    window.addEventListener('load', function() {
+      setTimeout(() => {
+        animateNumbers();
+        animateSkills();
+      }, 500);
+    });
+    
+    // also trigger when skills section comes into view (as backup)
+    const skillsSection = document.querySelector('#skills');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkills();
+        }
+      });
+    });
+    
+    // observe skills section if it exists
+    if (document.querySelector('.glass-card:nth-child(3)')) {
+      observer.observe(document.querySelector('.glass-card:nth-child(3)'));
+    }
+  </script>
+</body>
+</html>
